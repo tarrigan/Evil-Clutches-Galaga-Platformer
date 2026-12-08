@@ -19,12 +19,17 @@ public class PlatformerMovement : MonoBehaviour
 
     public LayerMask groundLayer;
 
+    private Animator animator;
+
+    private SpriteRenderer sprite;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        sprite = GetComponent<SpriteRenderer>();
         
     }
 
@@ -53,7 +58,13 @@ public class PlatformerMovement : MonoBehaviour
 
         }
 
-        rb.linearVelocity = new Vector2(moveDir * moveSpeed, rb.linearVelocityY);
+        rb.linearVelocity = new Vector2(moveDir * moveSpeed, rb.linearVelocity.y);
+
+        if (rb.linearVelocity.x < 0) { sprite.flipX = true; }
+        else if (rb.linearVelocity.x > 0) { sprite.flipX = false; }
+
+        animator.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
+        animator.SetBool("isJumping", !isGrounded);
 
         if (Input.GetKey(KeyCode.Space) && isGrounded)
         {
