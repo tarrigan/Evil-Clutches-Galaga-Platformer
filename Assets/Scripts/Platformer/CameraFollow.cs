@@ -15,6 +15,7 @@ public class CameraFollow : MonoBehaviour
 
         Vector3 newPos = new Vector3(target.position.x, target.position.y + yOffset, -10f);
         transform.position = Vector3.Slerp(transform.position, newPos, followSpeed * Time.deltaTime);
+        transform.position = new Vector3(target.position.x, Mathf.Clamp(target.position.y, -.9f, 10000), -10f);
         
     }
 }

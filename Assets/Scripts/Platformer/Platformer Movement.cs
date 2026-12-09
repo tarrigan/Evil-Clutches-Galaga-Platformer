@@ -23,6 +23,10 @@ public class PlatformerMovement : MonoBehaviour
 
     private SpriteRenderer sprite;
 
+    private Vector3 spawnLocation;
+
+    public GameObject sfxPlayer;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -30,6 +34,7 @@ public class PlatformerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
+        spawnLocation = transform.position;
         
     }
 
@@ -73,6 +78,13 @@ public class PlatformerMovement : MonoBehaviour
 
 
         }
+
+        if (transform.position.y < -7)
+        {
+
+            transform.position = spawnLocation;
+
+        }
         
     }
 
@@ -81,6 +93,20 @@ public class PlatformerMovement : MonoBehaviour
 
         isGrounded = Physics2D.OverlapCircle(GroundCheck.position, groundCheckRadius, groundLayer);
 
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+
+        if (collision.gameObject.CompareTag("Coin"))
+        {
+
+            GameObject temp = Instantiate(sfxPlayer, transform.position, Quaternion.identity);
+            Destroy(temp, 1.0f);
+            Destroy(collision.gameObject);
+
+        }
+    
     }
 
 }

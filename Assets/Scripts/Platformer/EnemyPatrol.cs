@@ -42,7 +42,7 @@ public class EnemyPatrol : MonoBehaviour
 
         }
 
-        if (Vector2.Distance(transform.position, currentPoint.position) < .9f)
+        if (Mathf.Abs(transform.position.x - currentPoint.position.x) < .5f)
         {
 
             if (currentPoint == pointRight)
