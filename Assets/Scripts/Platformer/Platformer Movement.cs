@@ -10,9 +10,12 @@ public class PlatformerMovement : MonoBehaviour
 
     public float moveDir = 0;
 
+    public float knockbackForce = 7f;
+
     private Rigidbody2D rb;
 
     private bool isGrounded = false;
+    private bool gettingKnockback = false;
 
     public Transform GroundCheck;
     public float groundCheckRadius = .2f;
@@ -63,7 +66,12 @@ public class PlatformerMovement : MonoBehaviour
 
         }
 
-        rb.linearVelocity = new Vector2(moveDir * moveSpeed, rb.linearVelocity.y);
+        if (!gettingKnockback)
+        {
+
+            rb.linearVelocity = new Vector2(moveDir * moveSpeed, rb.linearVelocity.y);
+
+        }
 
         if (rb.linearVelocity.x < 0) { sprite.flipX = true; }
         else if (rb.linearVelocity.x > 0) { sprite.flipX = false; }
@@ -92,6 +100,12 @@ public class PlatformerMovement : MonoBehaviour
     {
 
         isGrounded = Physics2D.OverlapCircle(GroundCheck.position, groundCheckRadius, groundLayer);
+        if (isGrounded)
+        {
+
+            gettingKnockback = false;
+
+        }
 
     }
 
@@ -104,6 +118,27 @@ public class PlatformerMovement : MonoBehaviour
             GameObject temp = Instantiate(sfxPlayer, transform.position, Quaternion.identity);
             Destroy(temp, 1.0f);
             Destroy(collision.gameObject);
+
+        }
+
+        else if (collision.gameObject.CompareTag("Enemy") && isGrounded)
+        {
+
+            gettingKnockback = true;
+
+            if (collision.transform.position.x < transform.position.x)
+            {
+
+                rb.linearVelocity = new Vector2(knockbackForce, knockbackForce);
+
+            }
+
+            else
+            {
+
+                rb.linearVelocity = new Vector2(-knockbackForce, knockbackForce);
+
+            }
 
         }
     
